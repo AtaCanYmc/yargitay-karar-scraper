@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.5](https://github.com/AtaCanYmc/yargitay-karar-scraper/compare/v0.1.4...v0.1.5) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ci:** simplify publish.yml, add workflow_dispatch, and align with pypi trusted publisher ([cca0f0d](https://github.com/AtaCanYmc/yargitay-karar-scraper/commit/cca0f0db52d5e54d41aba479fa65f3dcbc8008c9))
+
+
+### Documentation
+
+* add repository instructions and architecture overview ([7d266d3](https://github.com/AtaCanYmc/yargitay-karar-scraper/commit/7d266d303d0b8296c9696d9cd4b252814f3db80a))
+* add VHS demo.gif and .tape scenario to README ([058587b](https://github.com/AtaCanYmc/yargitay-karar-scraper/commit/058587b5726bfcc74db28f46635eae69e60c00d1))
+* upgrade architecture mermaid diagram to SVG ([a93968b](https://github.com/AtaCanYmc/yargitay-karar-scraper/commit/a93968b86369bde91e4e4c63e18065ff2bc31ac3))
+
 ## [0.1.4](https://github.com/AtaCanYmc/yargitay-karar-scraper/compare/v0.1.3...v0.1.4) (2026-11-18)
 
 
