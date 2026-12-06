@@ -64,32 +64,9 @@ Bu paket, Yargıtay Karar Arama sistemi (`karararama.yargitay.gov.tr`) üzerinde
 
 Aşağıdaki şema sistem bileşenlerini ve veri akışını gösterir:
 
-```mermaid
-flowchart TD
-    subgraph ClientLayer["Kullanıcı Arayüzleri"]
-        CLI["CLI Arayüzü<br/>(yargitay-karar-cli)"]
-        MCP["MCP Sunucusu<br/>(yargitay-karar-mcp)"]
-        SDK["Python Kütüphanesi<br/>(YargitayClient)"]
-    end
-
-    subgraph CoreLayer["Çekirdek Kütüphane"]
-        Client["YargitayClient<br/>(httpx.AsyncClient + TLS)"]
-        Models["Pydantic Veri Modelleri<br/>(SearchCriteria, CaseResult)"]
-        Parser["İçerik Temizleme<br/>(HTML Strip + unescape)"]
-    end
-
-    subgraph External["Dış Sistem"]
-        API["Yargıtay Karar Portalı<br/>karararama.yargitay.gov.tr"]
-    end
-
-    CLI --> Client
-    MCP --> Client
-    SDK --> Client
-    Client --> Models
-    Client --> API
-    API --> Client
-    Client --> Parser
-```
+<div align="center">
+  <img src="assets/images/architecture.svg" alt="Yargıtay Karar Scraper Mimari Şeması" width="100%" />
+</div>
 
 ---
 
