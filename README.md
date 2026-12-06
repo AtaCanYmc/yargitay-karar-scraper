@@ -224,6 +224,10 @@ if __name__ == "__main__":
 
 ## Arayüz Önizlemeleri
 
+<div align="center">
+  <img src="assets/demo.gif" alt="Yargıtay Karar Scraper CLI Demo" width="100%" />
+</div>
+
 <details>
   <summary>Terminal Arayüzü Ekran Görüntüleri</summary>
   <br>
