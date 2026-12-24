@@ -3,7 +3,7 @@ class YargitayKararScraper < Formula
 
   desc "Yargıtay Karar Arama CLI ve FastMCP Sunucusu"
   homepage "https://github.com/AtaCanYmc/yargitay-karar-scraper"
-  url "https://github.com/AtaCanYmc/yargitay-karar-scraper/archive/refs/tags/v0.1.4.tar.gz" # x-release-please-version
+  url "https://github.com/AtaCanYmc/yargitay-karar-scraper/archive/refs/tags/v0.1.5.tar.gz" # x-release-please-version
   sha256 "a3157f05f33ed5a57404ead643853974e21ec9ddd2cba8810e2a58a38bdc4aeb"
   license "Apache-2.0"
   head "https://github.com/AtaCanYmc/yargitay-karar-scraper.git", branch: "main"
