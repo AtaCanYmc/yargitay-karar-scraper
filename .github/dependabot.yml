@@ -21,3 +21,8 @@ updates:
       python-dependencies:
         patterns:
           - "*"
+    ignore:
+      # mcp 2.x removed mcp.server.fastmcp, which the server imports.
+      # Drop this together with the <2.0.0 cap when migrating to MCPServer.
+      - dependency-name: "mcp"
+        versions: [">=2.0.0"]
