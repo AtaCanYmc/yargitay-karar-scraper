@@ -1,291 +1,204 @@
 <div align="center">
-  <a href="https://atacanymc.github.io/yargitay-karar-scraper/">
-    <img src="assets/images/logo.svg" alt="Yargıtay Karar Scraper Logo" width="160" height="160" />
+  <a href="https://atacanymc.com.tr/yargitay-karar-scraper/">
+    <img src="https://raw.githubusercontent.com/AtaCanYmc/yargitay-karar-scraper/main/assets/images/logo.svg" alt="Yargıtay Karar Scraper logosu" width="128" height="128" />
   </a>
 
   <h1>Yargıtay Karar Scraper</h1>
 
   <p>
-    <b>T.C. Yargıtay Emsal Karar Portalı için Asenkron Python SDK, CLI ve FastMCP Sunucusu</b>
+    <b>Yargıtay kararlarını terminalden, Python'dan veya yapay zekâ istemcinizden arayın.</b>
   </p>
 
   <p>
-    <a href="https://pypi.org/project/yargitay-karar-scraper/">
-      <img src="https://img.shields.io/pypi/v/yargitay-karar-scraper.svg?color=0284c7&logo=pypi&logoColor=white" alt="PyPI Sürümü">
-    </a>
-    <a href="https://pypi.org/project/yargitay-karar-scraper/">
-      <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg?logo=python&logoColor=white" alt="Python Sürümleri">
-    </a>
-    <a href="https://github.com/AtaCanYmc/yargitay-karar-scraper/actions/workflows/ci.yml">
-      <img src="https://github.com/AtaCanYmc/yargitay-karar-scraper/actions/workflows/ci.yml/badge.svg" alt="CI Durumu">
-    </a>
-    <a href="LICENSE">
-      <img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="Lisans">
-    </a>
-    <a href="https://atacanymc.github.io/yargitay-karar-scraper/">
-      <img src="https://img.shields.io/badge/docs-GitHub%20Pages-0284c7?logo=github&logoColor=white" alt="Dökümantasyon">
-    </a>
+    <a href="https://pypi.org/project/yargitay-karar-scraper/"><img src="https://img.shields.io/pypi/v/yargitay-karar-scraper.svg?color=1d4596&logo=pypi&logoColor=white" alt="PyPI sürümü"></a>
+    <a href="https://pypi.org/project/yargitay-karar-scraper/"><img src="https://img.shields.io/badge/python-3.10%2B-1d4596.svg?logo=python&logoColor=white" alt="Python 3.10 ve üzeri"></a>
+    <a href="https://github.com/AtaCanYmc/yargitay-karar-scraper/actions/workflows/ci.yml"><img src="https://github.com/AtaCanYmc/yargitay-karar-scraper/actions/workflows/ci.yml/badge.svg" alt="CI durumu"></a>
+    <a href="https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-1d4596.svg" alt="Apache 2.0 lisansı"></a>
   </p>
 
   <p>
-    <strong><a href="https://atacanymc.github.io/yargitay-karar-scraper/">Canlı Dökümantasyon ve İnteraktif Komut Sihirbazı &rarr;</a></strong>
+    <a href="https://atacanymc.com.tr/yargitay-karar-scraper/">Web sitesi ve komut oluşturucu</a> |
+    <a href="https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/README.md">Dokümantasyon</a> |
+    <a href="https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/CHANGELOG.md">Sürüm notları</a>
   </p>
 </div>
 
----
+<div align="center">
+  <img src="https://raw.githubusercontent.com/AtaCanYmc/yargitay-karar-scraper/main/assets/images/cli_search_example.png" alt="Terminalde hırsızlık araması: ID, daire, esas ve karar numarası, tarih sütunlarını içeren sonuç tablosu" width="760" />
+</div>
+
+`yargitay-karar-scraper`, [Yargıtay Karar Arama](https://karararama.yargitay.gov.tr) portalında arama yapar ve karar metinlerini HTML'den arındırılmış olarak getirir. Aynı istemciyi üç arayüzle sunar:
+
+| Arayüz | Giriş noktası | Kullanım |
+| --- | --- | --- |
+| Komut satırı | `yargitay-karar-cli` | Sonuçları terminalde tablo olarak görmek |
+| MCP sunucusu | `yargitay-karar-mcp` | Claude Desktop, Cursor gibi istemcilerin karar araması |
+| Python SDK | `YargitayClient` | Kendi uygulamanızdan asenkron sorgu |
+
+> [!NOTE]
+> Bu bağımsız bir açık kaynak projedir. Yargıtay ile resmî bir bağı yoktur ve hukuki danışmanlık sunmaz. Kararları kullanmadan önce resmî portaldan doğrulayın.
+
+**In English:** an unofficial async Python SDK, CLI and MCP server for searching decisions of the Turkish Court of Cassation (Yargıtay). Install with `pip install yargitay-karar-scraper`. The documentation is in Turkish.
 
 ## İçindekiler
 
-- [Genel Bakış](#genel-bakış)
-- [Mimari](#mimari)
 - [Kurulum](#kurulum)
-- [Kullanım](#kullanım)
-  - [1. Komut Satırı Arayüzü (CLI)](#1-komut-satırı-arayüzü-cli)
-  - [2. Model Context Protocol (MCP) Sunucusu](#2-model-context-protocol-mcp-sunucusu)
-  - [3. Python Kütüphanesi Olarak Kullanım](#3-python-kütüphanesi-olarak-kullanım)
-- [Arayüz Önizlemeleri](#arayüz-önizlemeleri)
-- [Geliştirme ve Test](#geliştirme-ve-test)
-- [Proje Dizini Yapısı](#proje-dizini-yapısı)
+- [Hızlı başlangıç](#hızlı-başlangıç)
+- [MCP sunucusu](#mcp-sunucusu)
+- [Python SDK](#python-sdk)
+- [Mimari](#mimari)
+- [Sınırlar](#sınırlar)
+- [Dokümantasyon](#dokümantasyon)
+- [Katkı ve güvenlik](#katkı-ve-güvenlik)
 - [Lisans](#lisans)
-
----
-
-## Genel Bakış
-
-Bu paket, Yargıtay Karar Arama sistemi (`karararama.yargitay.gov.tr`) üzerinden içtihat araması yapılmasını ve kararların çekilmesini sağlar. Üç farklı arayüz sunar:
-
-1. **Python SDK:** `httpx` ve `pydantic` tabanlı, TLS doğrulamalı asenkron arama istemcisi.
-2. **CLI:** `click` ve `rich` tabanlı, sonuçları terminalde formatlanmış tablolarla gösteren komut satırı aracı.
-3. **MCP Sunucusu:** LLM ajanlarının (Claude Desktop, Cursor vb.) Yargıtay kararlarını doğrudan sorgulamasına olanak tanıyan `FastMCP` stdio sunucusu.
-
----
-
-## Mimari
-
-Aşağıdaki şema sistem bileşenlerini ve veri akışını gösterir:
-
-<div align="center">
-  <img src="assets/images/architecture.svg" alt="Yargıtay Karar Scraper Mimari Şeması" width="100%" />
-</div>
-
----
 
 ## Kurulum
 
-### Homebrew ile Kurulum (Önerilen)
-
-macOS ve Linux üzerinde Homebrew tap aracılığıyla tek komutla kurabilirsiniz:
+Python 3.10 veya üzeri gerekir. Komutları yalıtılmış bir ortama kurmak için [uv](https://docs.astral.sh/uv/) kullanın:
 
 ```bash
-brew tap atacanymc/tap
-brew install yargitay-karar-scraper
+uv tool install yargitay-karar-scraper --with "mcp<2"
 ```
 
-### Kaynak Koddan Kurulum
+Projenize kütüphane olarak eklemek için:
 
 ```bash
-git clone https://github.com/AtaCanYmc/yargitay-karar-scraper.git
-cd yargitay-karar-scraper
-pip install -e .
+pip install yargitay-karar-scraper "mcp<2"
 ```
 
-### PyPI Üzerinden Kurulum
+macOS ve Linux'ta Homebrew ile:
 
 ```bash
-pip install yargitay-karar-scraper
+brew install atacanymc/tap/yargitay-karar-scraper
 ```
 
-Geliştirme ve test araçlarıyla birlikte kurmak için:
+> [!IMPORTANT]
+> `mcp<2` sınırı MCP sunucusu için gereklidir. Sunucu `mcp` 1.x API'sini kullanır ve 2.x ile `No module named 'mcp.server.fastmcp'` hatası verir. CLI ve SDK bundan etkilenmez.
+
+## Hızlı başlangıç
+
+Kelimeyle arayın:
 
 ```bash
-pip install -e ".[test]"
+yargitay-karar-cli search --kelime "hırsızlık"
 ```
 
----
-
-## Kullanım
-
-### 1. Komut Satırı Arayüzü (CLI)
-
-Paket kurulduğunda `yargitay-karar-cli` komutu terminalinizde kullanılabilir hale gelir.
-
-#### Basit Arama (`search`)
+Daire ve yıla göre daraltın:
 
 ```bash
-yargitay-karar-cli search --kelime "hırsızlık" --page-size 10
+yargitay-karar-cli detailed-search --kelime "dolandırıcılık" --daire "11. Ceza Dairesi" --karar-yil 2021
 ```
 
-#### Detaylı Arama (`detailed-search`)
-
-Daire, karar yılı, esas yılı ve sıralama kriterlerine göre gelişmiş arama yapar:
+Tablodaki `ID` değeriyle kararın tam metnini okuyun:
 
 ```bash
-yargitay-karar-cli detailed-search --kelime "dolandırıcılık" --daire "11. Ceza Dairesi" --karar-yil "2021"
+yargitay-karar-cli detail --id 120109100
 ```
 
-#### Karar Metni Görüntüleme (`detail`)
+Tüm seçenekler [CLI kılavuzunda](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/cli_usage.md) yer alır.
 
-Arama sonuçlarından elde edilen karar ID değeri ile tam metni getirir:
+<details>
+  <summary>Komut yardımını gösteren terminal kaydı</summary>
+  <br>
+  <img src="https://raw.githubusercontent.com/AtaCanYmc/yargitay-karar-scraper/main/assets/demo.gif" alt="CLI yardım ekranlarını gösteren terminal kaydı" width="100%" />
+</details>
 
-```bash
-yargitay-karar-cli detail --id "120109100"
-```
+<details>
+  <summary>Detaylı arama ve karar metni ekran görüntüleri</summary>
+  <br>
+  <img src="https://raw.githubusercontent.com/AtaCanYmc/yargitay-karar-scraper/main/assets/images/cli_detailed_search_example.png" alt="detailed-search komutunun sonuç tablosu" width="100%" />
+  <br>
+  <img src="https://raw.githubusercontent.com/AtaCanYmc/yargitay-karar-scraper/main/assets/images/cli_karar_detail_example.png" alt="detail komutunun gösterdiği karar metni" width="100%" />
+</details>
 
-Ayrıntılı CLI seçenekleri için [docs/cli_usage.md](docs/cli_usage.md) kılavuzuna bakın.
+## MCP sunucusu
 
----
-
-### 2. Model Context Protocol (MCP) Sunucusu
-
-`yargitay-karar-mcp` komutu standart girdi/çıktı (stdio) üzerinden çalışan bir FastMCP sunucusu başlatır.
-
-#### Sunulan Araçlar (Tools)
-
-| Araç Adı | Açıklama | Başlıca Parametreler |
-| --- | --- | --- |
-| `search_cases` | Yargıtay sisteminde kriterlere göre detaylı arama yapar. | `kelime`, `daire`, `karar_yil`, `esas_yil`, `page_size` |
-| `get_case_detail` | Belirtilen karar ID'sine ait temizlenmiş tam metni getirir. | `document_id` |
-
-#### Claude Desktop Entegrasyonu
-
-Claude Desktop yapılandırma dosyanıza (`claude_desktop_config.json`) sunucuyu ekleyin:
-
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+Claude Desktop yapılandırmanıza (`claude_desktop_config.json`) ekleyin. `uvx` paketi ilk çalıştırmada indirir, ayrıca kurulum gerekmez:
 
 ```json
 {
   "mcpServers": {
-    "yargitay_kararlar": {
-      "command": "yargitay-karar-mcp",
-      "args": []
+    "yargitay": {
+      "command": "uvx",
+      "args": [
+        "--from", "yargitay-karar-scraper",
+        "--with", "mcp<2",
+        "yargitay-karar-mcp"
+      ]
     }
   }
 }
 ```
 
-Entegrasyon detayları ve örnek istemler için [docs/mcp_usage.md](docs/mcp_usage.md) kılavuzuna bakın.
+Sunucu iki araç sunar:
 
----
+| Araç | İşlev |
+| --- | --- |
+| `search_cases` | Kelime, daire, tarih, esas ve karar numarasına göre arar |
+| `get_case_detail` | `document_id` ile kararın tam metnini getirir |
 
-### 3. Python Kütüphanesi Olarak Kullanım
+Örnek istem: *"Yargıtay 4. Hukuk Dairesinin 2022 yılındaki manevi tazminat kararlarından 5 tanesini listele."* Yapılandırma dosyasının konumu ve tüm parametreler [MCP kılavuzunda](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/mcp_usage.md) yer alır.
 
-Asenkron `YargitayClient` sınıfı doğrudan Python uygulamalarına dahil edilebilir.
+## Python SDK
 
 ```python
 import asyncio
-from yargitay_karar_scraper.scraper import YargitayClient, SearchCriteria
+
+from yargitay_karar_scraper import DetailedSearchCriteria, YargitayClient
+
 
 async def main():
-    # Varsayılan olarak TLS doğrulaması etkindir (verify=True)
     client = YargitayClient(timeout=30)
-    criteria = SearchCriteria(kelime="dolandırıcılık", page_size=5)
-
-    response = await client.search(criteria)
+    response = await client.detailed_search(
+        DetailedSearchCriteria(
+            kelime="dolandırıcılık",
+            daire="11. Ceza Dairesi",
+            karar_yil="2021",
+            page_size=5,
+        )
+    )
 
     if response.error:
-        print(f"Hata: {response.error}")
-        return
+        raise SystemExit(response.error)
 
-    print(f"Toplam Kayıt: {response.total_count}")
+    print(f"Toplam kayıt: {response.total_count}")
     for case in response.results:
-        print(f"[{case.id}] {case.daire} - Esas: {case.esas_no}, Karar: {case.karar_no}")
+        print(case.id, case.daire, case.esas_no, case.karar_no, case.tarih)
 
-if __name__ == "__main__":
-    asyncio.run(main())
+
+asyncio.run(main())
 ```
 
-Çalıştırılabilir ek senaryolar için [examples/](examples/) dizinini inceleyebilirsiniz.
+İstemci ağ hatalarında istisna fırlatmaz, hatayı `response.error` alanında döndürür. Modeller ve metotlar [Python SDK başvurusunda](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/python_sdk.md), çalıştırılabilir betikler [examples/](https://github.com/AtaCanYmc/yargitay-karar-scraper/tree/main/examples) dizinindedir.
 
----
+## Mimari
 
-## Arayüz Önizlemeleri
+CLI ve MCP sunucusu aynı `YargitayClient` sınıfını kullanır. İstemci portala `httpx` ile bağlanır, yanıtları Pydantic modellerine dönüştürür ve TLS sertifikasını varsayılan olarak doğrular.
 
 <div align="center">
-  <img src="assets/demo.gif" alt="Yargıtay Karar Scraper CLI Demo" width="100%" />
+  <img src="https://raw.githubusercontent.com/AtaCanYmc/yargitay-karar-scraper/main/assets/images/architecture.svg" alt="CLI, MCP sunucusu ve Python kütüphanesinin YargitayClient üzerinden Yargıtay portalına bağlandığını gösteren şema" width="100%" />
 </div>
 
-<details>
-  <summary>Terminal Arayüzü Ekran Görüntüleri</summary>
-  <br>
-  <table>
-    <tr>
-      <td align="center">
-        <b>Basit Arama Sonucu</b><br>
-        <img src="assets/images/cli_search_example.png" alt="Basit Arama CLI">
-      </td>
-      <td align="center">
-        <b>Detaylı Arama Sonucu</b><br>
-        <img src="assets/images/cli_detailed_search_example.png" alt="Detaylı Arama CLI">
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center">
-        <b>Karar Detay Görünümü</b><br>
-        <img src="assets/images/cli_karar_detail_example.png" alt="Karar Detayı Okuma CLI">
-      </td>
-    </tr>
-  </table>
-</details>
+## Sınırlar
 
----
+- Portal bazı ağlardan gelen isteklere JSON yerine engelleme sayfası döndürür. Belirtiler ve kontroller için [sorun giderme](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/troubleshooting.md) sayfasına bakın.
+- `ozet` alanı kararın özeti değildir. Portalın döndürdüğü `arananKelime` değerini taşır.
+- CLI yalnızca tablo ve panel çıktısı üretir. Yapılandırılmış veri için Python SDK'yı kullanın.
+- Paket istek hızını sınırlamaz. Toplu sorgularda istekler arasına bekleme koyun.
 
-## Geliştirme ve Test
+## Dokümantasyon
 
-Projeyi yerel ortamda çalıştırmak, lint ve test kontrollerini gerçekleştirmek için:
+| Belge | İçerik |
+| --- | --- |
+| [CLI kılavuzu](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/cli_usage.md) | Komutlar, seçenekler, hata davranışı |
+| [MCP kılavuzu](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/mcp_usage.md) | İstemci yapılandırması, araç parametreleri |
+| [Python SDK başvurusu](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/python_sdk.md) | Metotlar, modeller, sayfalama |
+| [Sorun giderme](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/docs/troubleshooting.md) | Sık karşılaşılan hatalar ve çözümleri |
 
-```bash
-# Bağımlılıkları kurma
-pip install -e .
-pip install flake8 pytest pytest-asyncio
+## Katkı ve güvenlik
 
-# Linter kontrolü
-flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-
-# Birim testleri çalıştırma
-pytest
-
-# Paket derleme kontrolü
-pip install build
-python -m build
-```
-
----
-
-## Proje Dizini Yapısı
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       ├── ci.yml            # CI test ve linter iş akışı
-│       └── publish.yml       # PyPI yayınlama iş akışı
-├── docs/
-│   ├── cli_usage.md          # CLI komut kılavuzu
-│   └── mcp_usage.md          # MCP yapılandırma kılavuzu
-├── examples/
-│   ├── basic_search.py       # Basit arama örneği
-│   ├── detailed_search.py    # Gelişmiş arama örneği
-│   └── get_document.py       # Karar metni çekme örneği
-├── tests/
-│   └── test_client.py        # Asenkron birim testleri
-├── yargitay_karar_scraper/
-│   ├── cli/
-│   │   └── main.py           # Click ve Rich tabanlı CLI
-│   ├── mcp/
-│   │   └── server.py         # FastMCP stdio sunucusu
-│   └── scraper/
-│       ├── client.py         # Asenkron HTTP istemcisi (httpx)
-│       └── models.py         # Pydantic veri modelleri
-├── .flake8                   # Linter kuralları
-├── .gitignore                # Git yok sayma kuralları
-├── LICENSE                   # Apache-2.0 lisans metni
-├── pyproject.toml            # Paket yapılandırması
-└── README.md                 # Proje dokümantasyonu
-```
-
----
+Geliştirme ortamı, test komutları ve commit kuralları [CONTRIBUTING.md](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/CONTRIBUTING.md) dosyasındadır. Güvenlik açıklarını herkese açık issue yerine [SECURITY.md](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/SECURITY.md) dosyasındaki özel kanallardan bildirin.
 
 ## Lisans
 
-Bu proje [Apache-2.0](LICENSE) lisansı ile dağıtılmaktadır.
+[Apache-2.0](https://github.com/AtaCanYmc/yargitay-karar-scraper/blob/main/LICENSE)

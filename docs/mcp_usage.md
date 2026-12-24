@@ -1,81 +1,39 @@
-# Yargıtay Karar Arama MCP Sunucusu Kılavuzu
+# MCP kılavuzu
 
-Model Context Protocol (MCP), Yapay Zeka istemcilerinin dış araçlar ve veri kaynakları ile standart JSON-RPC üzerinden haberleşmesini sağlayan açık protokoldür. Bu paket, Yargıtay kararlarını LLM ajanlarının doğrudan sorgulamasına imkan veren yerel bir stdio MCP sunucusu sağlar.
+[Dokümantasyon dizini](README.md)
 
----
+`yargitay-karar-mcp`, [Model Context Protocol](https://modelcontextprotocol.io) destekleyen istemcilere karar arama ve okuma araçları sunar. Sunucu yerel makinenizde çalışır ve istemciyle stdio üzerinden haberleşir.
 
-## Sunucuyu Başlatma
+## Claude Desktop
 
-Sunucu, Python paketinin giriş noktası olan `yargitay-karar-mcp` komutuyla stdio üzerinden çalışır:
+Yapılandırma dosyasını açın:
 
-```bash
-yargitay-karar-mcp
-```
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 
-Bu süreç terminale doğrudan okunabilir metin basmaz. JSON-RPC protokolü üzerinden stdin ve stdout kanallarını dinler.
-
----
-
-## Sunulan Araçlar (Tools)
-
-Sunucu iki ana araç sunar:
-
-### 1. `search_cases`
-
-Yargıtay karar arama servisinde detaylı kriterlere göre sorgulama yapar ve eşleşen kararları özet metin halinde döndürür.
-
-#### Girdi Parametreleri
-
-| Parametre | Tip | Varsayılan | Açıklama |
-| --- | --- | --- | --- |
-| `kelime` | `string` | `""` | Aranacak kelime veya kelime öbeği. |
-| `daire` | `string` | `""` | Yargıtay dairesi (ör. `1. Ceza Dairesi`). |
-| `baslangic_tarihi` | `string` | `""` | Başlangıç tarihi (`GG.AA.YYYY`). |
-| `bitis_tarihi` | `string` | `""` | Bitiş tarihi (`GG.AA.YYYY`). |
-| `esas_yil` | `string` | `""` | Esas dosya yılı. |
-| `karar_yil` | `string` | `""` | Karar yılı. |
-| `siralama` | `string` | `"3"` | Sıralama ölçütü kodu. |
-| `siralama_direction` | `string` | `"asc"` | Sıralama yönü (`asc` veya `desc`). |
-| `page_size` | `integer` | `10` | Sayfa başı kayıt sayısı. |
-| `page_number` | `integer` | `1` | Sayfa numarası. |
-
-#### Çıktı Formatı
-
-Her karar kaydı için `ID`, `Daire`, `Esas/Karar`, `Tarih` ve `Özet` alanlarını içeren yapılandırılmış metin bloğu döndürülür.
-
----
-
-### 2. `get_case_detail`
-
-Verilen karar ID numarasına ait kararın tam metnini döndürür. HTML etiketleri temizlenmiş ve karakter kodlaması çözülmüş metin içerir.
-
-#### Girdi Parametreleri
-
-| Parametre | Tip | Zorunlu | Açıklama |
-| --- | --- | --- | --- |
-| `document_id` | `string` | Evet | Karar doküman ID numarası. |
-
-#### Çıktı Formatı
-
-`Karar ID: <id>\n\n<tam metin>` biçiminde düz metin döndürülür.
-
----
-
-## İstemci Entegrasyonları
-
-### Claude Desktop Yapılandırması
-
-Claude Desktop uygulamasının MCP sunucusunu tanıması için işletim sisteminize uygun yapılandırma dosyasını düzenleyin:
-
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-
-Yapılandırma dosyasına aşağıdaki sunucu tanımını ekleyin:
+[uv](https://docs.astral.sh/uv/) kuruluysa paketi ayrıca kurmanız gerekmez:
 
 ```json
 {
   "mcpServers": {
-    "yargitay_kararlar": {
+    "yargitay": {
+      "command": "uvx",
+      "args": [
+        "--from", "yargitay-karar-scraper",
+        "--with", "mcp<2",
+        "yargitay-karar-mcp"
+      ]
+    }
+  }
+}
+```
+
+Paketi Homebrew veya pip ile kurduysanız komutu doğrudan verin. Sanal ortam kullanıyorsanız mutlak yolu yazın, ör. `/Users/kullanici/proje/.venv/bin/yargitay-karar-mcp`.
+
+```json
+{
+  "mcpServers": {
+    "yargitay": {
       "command": "yargitay-karar-mcp",
       "args": []
     }
@@ -83,29 +41,62 @@ Yapılandırma dosyasına aşağıdaki sunucu tanımını ekleyin:
 }
 ```
 
-Eğer komut global PATH içinde bulunamıyorsa sanal ortamdaki mutlak çalıştırılabilir dosya yolunu belirtin:
+Dosyayı kaydettikten sonra Claude Desktop'ı yeniden başlatın.
 
-```json
-{
-  "mcpServers": {
-    "yargitay_kararlar": {
-      "command": "/Users/kullanici/proje/.venv/bin/yargitay-karar-mcp",
-      "args": []
-    }
-  }
-}
+> [!IMPORTANT]
+> pip ile kurarken `pip install yargitay-karar-scraper "mcp<2"` kullanın. Sunucu `mcp` 2.x ile başlamaz.
+
+## Cursor
+
+Aynı `mcpServers` bloğunu projenizdeki `.cursor/mcp.json` veya kullanıcı dizininizdeki `~/.cursor/mcp.json` dosyasına ekleyin.
+
+## Claude Code
+
+```bash
+claude mcp add yargitay -- uvx --from yargitay-karar-scraper --with "mcp<2" yargitay-karar-mcp
 ```
 
----
+## Araçlar
 
-## Örnek Ajan İstemleri
+### search_cases
 
-Entegrasyon tamamlandıktan sonra LLM istemcinize doğal dille sorgu verebilirsiniz:
+Ölçütlere uyan kararları listeler. Her kayıt `ID`, `Daire`, `Esas/Karar`, `Tarih` ve `Özet` satırlarını içerir. Parametrelerin hiçbiri zorunlu değildir.
 
-1. **Arama İstemi:**
-   > "Yargıtay 4. Hukuk Dairesinin 2022 yılındaki manevi tazminat kararlarından ilk 5 tanesini listeler misin?"
-   *Ajan `search_cases` aracını `daire="4. Hukuk Dairesi"`, `karar_yil="2022"`, `kelime="manevi tazminat"`, `page_size=5` argümanlarıyla çağırır.*
+| Parametre | Tip | Varsayılan | Açıklama |
+| --- | --- | --- | --- |
+| `kelime` | `string` | `""` | Aranacak kelime veya kelime öbeği. |
+| `daire` | `string` | `""` | Daire adı, ör. `1. Ceza Dairesi`. |
+| `baslangic_tarihi` | `string` | `""` | Başlangıç tarihi, `GG.AA.YYYY`. |
+| `bitis_tarihi` | `string` | `""` | Bitiş tarihi, `GG.AA.YYYY`. |
+| `esas_yil` | `string` | `""` | Esas yılı. |
+| `esas_ilk_sira_no` | `string` | `""` | Esas sıra numarası alt sınırı. |
+| `esas_son_sira_no` | `string` | `""` | Esas sıra numarası üst sınırı. |
+| `karar_yil` | `string` | `""` | Karar yılı. |
+| `karar_ilk_sira_no` | `string` | `""` | Karar sıra numarası alt sınırı. |
+| `karar_son_sira_no` | `string` | `""` | Karar sıra numarası üst sınırı. |
+| `siralama` | `string` | `"3"` | Portalın sıralama kodu. |
+| `siralama_direction` | `string` | `"asc"` | `asc` veya `desc`. |
+| `page_size` | `integer` | `10` | Sayfa başına kayıt sayısı. |
+| `page_number` | `integer` | `1` | Sayfa numarası. |
 
-2. **Detay ve İnceleme İstemi:**
-   > "Yukarıdaki listede yer alan 264811900 ID'li kararın tam metnini çekip bozma gerekçesini açıklar mısın?"
-   *Ajan `get_case_detail` aracını `document_id="264811900"` argümanıyla çağırır ve dönen içtihadı analiz eder.*
+### get_case_detail
+
+Kararın HTML etiketlerinden arındırılmış tam metnini döndürür.
+
+| Parametre | Tip | Zorunlu | Açıklama |
+| --- | --- | --- | --- |
+| `document_id` | `string` | Evet | `search_cases` sonucundaki `ID` değeri. |
+
+## Örnek istemler
+
+> Yargıtay 4. Hukuk Dairesinin 2022 yılındaki manevi tazminat kararlarından 5 tanesini listele.
+
+İstemci `search_cases` aracını `daire="4. Hukuk Dairesi"`, `karar_yil="2022"`, `kelime="manevi tazminat"`, `page_size=5` ile çağırır.
+
+> 264811900 ID'li kararın tam metnini getir ve bozma gerekçesini açıkla.
+
+İstemci `get_case_detail` aracını `document_id="264811900"` ile çağırır.
+
+Dil modelleri karar numarası ve gerekçe uydurabilir. Atıf yapmadan önce kararı portaldan doğrulayın.
+
+Sunucu başlamıyorsa [sorun giderme](troubleshooting.md) sayfasına bakın.
