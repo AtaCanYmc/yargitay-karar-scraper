@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch: # Started by the auto-merge job in ci.yml
 
 permissions:
   contents: write

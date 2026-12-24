@@ -80,3 +80,12 @@ Kullanılan tipler:
 2. Değişikliklerinizi küçük, bağımsız ve mantıksal commit'lere bölün.
 3. PR açmadan önce yerel ortamınızda testleri ve linter'ı çalıştırın.
 4. PR açıklamasında yapılan değişiklikleri ve yerel doğrulama komutlarını belirtin.
+
+### Otomatik Birleştirme
+
+`ci.yml` içindeki `auto-merge` işi, tüm testler geçtikten sonra şu PR'ları squash ile birleştirir:
+
+- Depo sahibinin taslak olmayan PR'ları. Birleşmesini istemediğiniz PR'ı taslak olarak açın.
+- Dependabot'un minor ve patch güncellemeleri.
+
+Major veya türü belirlenemeyen Dependabot güncellemeleri, `.github/workflows/` altını değiştiren PR'lar, sürüm PR'ları ve fork'lardan gelen PR'lar elle birleştirilir.
