@@ -63,8 +63,15 @@ jobs:
     name: Publish to PyPI
     needs: [release-please, build]
     if: ${{ needs.release-please.outputs.release_created }}
+    runs-on: ubuntu-latest
     permissions:
-      id-token: write # PyPI Trusted Publishing (OIDC)
-      contents: read
+      actions: write # workflow_dispatch
 
-    uses: ./.github/workflows/publish.yml
+    steps:
+      # PyPI Trusted Publishing rejects uploads from reusable workflows, so
+      # publish.yml must run as its own top-level workflow.
+      - name: Dispatch publish.yml for the release tag
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG_NAME"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
